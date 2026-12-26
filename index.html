@@ -193,11 +193,11 @@ v5.56.0 BUGFIX BUILD
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Packing Auto Pack v5.56.64</title>
-    <meta name="description" content="Packing Auto Pack v5.56.64 — ระบบ Packing List และ Customer Spec">
+    <title>Packing Auto Pack v5.57.0</title>
+    <meta name="description" content="Packing Auto Pack v5.57.0 — ระบบ Packing List และ Customer Spec">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Packing Auto Pack">
-    <meta property="og:title" content="Packing Auto Pack v5.56.64">
+    <meta property="og:title" content="Packing Auto Pack v5.57.0">
     <meta property="og:description" content="Packing List และ Customer Spec — เปิดใช้งานผ่านลิงก์">
     <meta property="og:url" content="https://3ig3oss.github.io/Packing-Auto-Pack2026/">
     <meta property="og:image" content="https://3ig3oss.github.io/Packing-Auto-Pack2026/packing-logo.png">
@@ -212,8 +212,8 @@ v5.56.0 BUGFIX BUILD
     <link rel="manifest" href="./manifest.webmanifest">
     <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-        <link rel="stylesheet" href="./assets/fontawesome.css?v=5.56.64">
-    <link rel="stylesheet" href="./assets/sarabun.css?v=5.56.64">
+        <link rel="stylesheet" href="./assets/fontawesome.css?v=5.57.0">
+    <link rel="stylesheet" href="./assets/sarabun.css?v=5.57.0">
     <style>
                 
         :root {
@@ -1163,13 +1163,270 @@ v5.56.0 BUGFIX BUILD
 </style>
 
     <!-- v5.56.57: Tailwind คอมไพล์ไว้ล่วงหน้า (แทน cdn.tailwindcss.com) วางท้าย head เพื่อให้ลำดับ CSS เหมือนเดิม -->
-    <link rel="stylesheet" href="./assets/tailwind.css?v=5.56.64">
+    <link rel="stylesheet" href="./assets/tailwind.css?v=5.57.0">
+    <style id="pro-ui-css">
+/* ===== v5.57.0 Pro UI — ชั้นสไตล์ใหม่ (ใช้ตัวแปรสีของธีมเดิม ทำงานได้ทั้ง 4 ธีม) ===== */
+:root{
+  --pro-surface: rgba(100,116,139,.09);
+  --pro-surface-2: rgba(100,116,139,.16);
+  --pro-hover: rgba(99,102,241,.08);
+  --pro-line: rgba(100,116,139,.22);
+  --pro-ok:#047857;   --pro-ok-bg:rgba(16,185,129,.14);
+  --pro-warn:#92400e; --pro-warn-bg:rgba(245,158,11,.20);
+  --pro-err:#9f1239;  --pro-err-bg:rgba(244,63,94,.13);
+  --pro-idle:#475569; --pro-idle-bg:rgba(100,116,139,.14);
+  --pro-th-bg: rgba(241,245,249,.96);
+  --pro-accent:#4f46e5; --pro-muted:#475569;
+}
+[data-theme="dark"]{
+  --pro-surface: rgba(148,163,184,.12);
+  --pro-surface-2: rgba(148,163,184,.20);
+  --pro-hover: rgba(139,92,246,.16);
+  --pro-line: rgba(148,163,184,.26);
+  --pro-ok:#6ee7b7;   --pro-ok-bg:rgba(16,185,129,.18);
+  --pro-warn:#fcd34d; --pro-warn-bg:rgba(245,158,11,.20);
+  --pro-err:#fda4af;  --pro-err-bg:rgba(244,63,94,.20);
+  --pro-idle:#cbd5e1; --pro-idle-bg:rgba(148,163,184,.16);
+  --pro-th-bg: rgba(15,23,42,.97);
+  --pro-accent:#a5b4fc; --pro-muted:#b4c0d3;
+}
+[data-theme="reading"]{
+  --pro-surface: rgba(120,100,60,.10);
+  --pro-surface-2: rgba(120,100,60,.18);
+  --pro-hover: rgba(120,90,30,.10);
+  --pro-line: rgba(120,100,60,.28);
+  --pro-ok:#065f46;   --pro-warn:#7c2d12; --pro-err:#881337; --pro-idle:#4b4636;
+  --pro-th-bg: rgba(243,236,216,.98);
+  --pro-accent:#5b3fd0; --pro-muted:#5f5645;
+}
+[data-theme="cyberpunk"]{
+  --pro-surface: rgba(0,240,255,.07);
+  --pro-surface-2: rgba(0,240,255,.14);
+  --pro-hover: rgba(255,43,214,.13);
+  --pro-line: rgba(0,240,255,.30);
+  --pro-ok:#39ffa0;   --pro-ok-bg:rgba(57,255,160,.12);
+  --pro-warn:#ffe94a; --pro-warn-bg:rgba(255,233,74,.12);
+  --pro-err:#ff7aa2;  --pro-err-bg:rgba(255,92,138,.16);
+  --pro-idle:#d6c9ff; --pro-idle-bg:rgba(179,166,217,.14);
+  --pro-th-bg: rgba(14,6,32,.97);
+  --pro-accent:#00f0ff; --pro-muted:#cfc6ef;
+}
+
+/* ---------- หัวแอป: กริด (มือถือ = เหมือนเดิม / เดสก์ท็อป = โลโก้ | ค้นหา | ปุ่ม) ---------- */
+.pro-header-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand actions" "search search";align-items:center;column-gap:8px;max-width:1240px;margin:0 auto}
+.pro-brand{grid-area:brand;min-width:0}
+.pro-actions{grid-area:actions}
+#searchWrapper,#specSearchWrapper{grid-area:search}
+.pro-desktop-only{display:none}
+#mainTabsRow,#packingTabContent,#specTabContent,#proSummary{max-width:1240px;margin-left:auto;margin-right:auto}
+
+/* ---------- ตารางการ์ด ---------- */
+#cardContainer,#specCardContainer{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
+#cardContainer > *,#specCardContainer > *{margin:0 !important}
+#cardContainer > .text-center,#specCardContainer > .text-center,#cardContainer > .pro-empty,#specCardContainer > .pro-empty{grid-column:1 / -1}
+@media (min-width:900px){#cardContainer,#specCardContainer{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1280px){#cardContainer,#specCardContainer{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+@media (min-width:768px){
+  .pro-header-inner{grid-template-columns:minmax(200px,1fr) minmax(300px,560px) minmax(200px,1fr);grid-template-areas:"brand search actions";column-gap:20px;padding:0 12px}
+  .pro-actions{justify-self:end}
+  .pro-desktop-only{display:flex}
+  .pro-mobile-only{display:none !important}
+  #searchWrapper,#specSearchWrapper{max-height:none !important;opacity:1 !important;overflow:visible !important;margin-top:0 !important}
+  #searchWrapper > .flex,#specSearchWrapper > .flex{display:none !important}
+  body[data-main-tab="spec"] #searchWrapper{display:none}
+  body:not([data-main-tab="spec"]) #specSearchWrapper{display:none}
+  #bottomNav{display:none !important}
+  body{padding-bottom:28px !important}
+  #mainTabsRow{padding-top:18px}
+  #mainTabsRow .main-tab-btn{flex:0 0 auto !important;padding:9px 24px;font-size:13px}
+}
+
+/* ---------- การ์ด: หัวชิดซ้าย + ตัวเลขเด่น + แถวชื่อช่อง/ค่า ---------- */
+:root{--pro-c-pack:#0369a1;--pro-c-total:#a21caf;--pro-c-dc:#047857}
+[data-theme="dark"]{--pro-c-pack:#7dd3fc;--pro-c-total:#f0abfc;--pro-c-dc:#6ee7b7}
+[data-theme="reading"]{--pro-c-pack:#075985;--pro-c-total:#86198f;--pro-c-dc:#065f46}
+[data-theme="cyberpunk"]{--pro-c-pack:#00f0ff;--pro-c-total:#ff7ae8;--pro-c-dc:#39ffa0}
+.mobile-card{border-radius:20px;padding:16px 16px 14px}
+.pro-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.pro-card-main{flex:1;min-width:0;text-align:left}
+.pro-title{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;font-weight:800;font-size:1.35rem;line-height:1.2;letter-spacing:-.01em}
+.pro-title .color-dot{flex:none}
+.pro-cust{font-size:.8125rem;font-weight:700;color:var(--pro-muted);background:var(--pro-surface);border-radius:999px;padding:2px 10px;line-height:1.5}
+.pro-stats{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px 18px;margin-top:10px}
+.pro-stat{display:flex;flex-direction:column;line-height:1.1}
+.pro-stat-k{font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--pro-muted)}
+.pro-stat-v{font-size:1.1rem;font-weight:800;color:var(--text-main);margin-top:2px}
+.pro-stat-pack .pro-stat-v{color:var(--pro-c-pack)}
+.pro-stat-total .pro-stat-v{color:var(--pro-c-total);font-size:1.45rem;font-weight:900;line-height:1}
+.pro-stat-dc .pro-stat-v{color:var(--pro-c-dc)}
+.pro-kv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px}
+.pro-kv{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border-radius:12px;background:var(--pro-surface);min-height:38px;font-size:.8125rem}
+.pro-kv-k{font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--pro-muted);flex:none}
+.pro-kv-v{font-weight:800;color:var(--text-main);text-align:right;min-width:0;overflow-wrap:anywhere}
+.pro-kv-wide{grid-column:1 / -1}
+.pro-more{display:inline-flex;align-items:center;gap:6px;margin:0 0 12px;padding:5px 12px;border-radius:999px;border:1px dashed var(--pro-line);background:transparent;color:var(--pro-muted);font-size:.75rem;font-weight:700;cursor:pointer}
+.pro-more:hover{background:var(--pro-hover);color:var(--text-main)}
+.pro-nodata{font-size:.8125rem;color:var(--pro-muted);margin:2px 0 10px}
+.status-pill{font-size:.75rem}
+.spec-badge.bc-box{text-align:left}
+.bc-row{justify-content:flex-start}
+.section-banner{font-size:12px !important}
+.sort-btn,.spec-sort-btn,.packing-sort-btn{font-size:12px !important}
+#headerStats{font-size:12px !important}
+#appVersion{font-size:11px !important}
+
+/* ---------- ระดับ 2: แถบสรุป / ตัวกรองลูกค้า / สถานะซิงค์ / เมนูล่าง ---------- */
+:root{--pro-on:#4f46e5;--pro-on-text:#ffffff;--pro-seg-on:#ffffff}
+[data-theme="dark"]{--pro-on:#818cf8;--pro-on-text:#0f172a;--pro-seg-on:#334155}
+[data-theme="reading"]{--pro-on:#5b3fd0;--pro-on-text:#ffffff;--pro-seg-on:#fffaf0}
+[data-theme="cyberpunk"]{--pro-on:#00f0ff;--pro-on-text:#0e0620;--pro-seg-on:rgba(0,240,255,.22)}
+#resultCount,#specResultCount{display:none !important}
+#proSummary{padding-top:14px;padding-bottom:2px}
+.pro-dot-ph{visibility:hidden}
+.pro-sum-row{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap}
+.pro-sum-count{font-size:.8125rem;font-weight:700;color:var(--pro-muted);min-width:0}
+.pro-sum-count b{color:var(--text-main);font-weight:800}
+.pro-sum-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pro-pill{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;font-size:.75rem;font-weight:800;cursor:pointer;border:0;background:var(--pro-idle-bg);color:var(--pro-idle);line-height:1.3}
+.pro-pill-dot{width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+.pro-pill-ok{background:var(--pro-ok-bg);color:var(--pro-ok)}
+.pro-pill-warn{background:var(--pro-warn-bg);color:var(--pro-warn)}
+.pro-pill-err{background:var(--pro-err-bg);color:var(--pro-err)}
+.pro-pill-sync .pro-pill-dot{animation:proPulse 1s ease-in-out infinite}
+@keyframes proPulse{0%,100%{opacity:1}50%{opacity:.25}}
+.pro-select{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:12px;background:var(--pro-surface);color:var(--pro-muted);font-size:.75rem;font-weight:700}
+.pro-select select{background:transparent;border:0;color:var(--text-main);font-weight:700;font-size:.8125rem;outline:none;max-width:170px;cursor:pointer}
+.pro-select select option{color:#0f172a;background:#fff}
+.pro-seg{display:inline-flex;border-radius:12px;background:var(--pro-surface);padding:3px;gap:2px}
+.pro-seg button{padding:4px 12px;border-radius:9px;font-size:.75rem;font-weight:800;color:var(--pro-muted);cursor:pointer;border:0;background:transparent}
+.pro-seg button.active{background:var(--pro-seg-on);color:var(--text-main);box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.pro-wide-only{display:none}
+@media (min-width:1024px){.pro-wide-only{display:inline-flex}}
+.pro-chip-row{display:flex;align-items:center;gap:8px;margin-top:10px}
+.pro-chips{display:flex;gap:6px;overflow-x:auto;flex:1;min-width:0;padding:2px 0 6px;scrollbar-width:none}
+.pro-chips::-webkit-scrollbar{display:none}
+.pro-chip{flex:none;display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:var(--pro-surface);color:var(--text-main);font-size:.8125rem;font-weight:700;border:0;cursor:pointer;line-height:1.4}
+.pro-chip small{font-size:.75rem;color:var(--pro-muted);font-weight:700}
+.pro-chip:hover{background:var(--pro-hover)}
+.pro-chip.active{background:var(--pro-on);color:var(--pro-on-text)}
+.pro-chip.active small{color:inherit;opacity:.85}
+.pro-select-cust{flex:none}
+/* หน้าว่าง (ใช้ร่วมกันทุกแท็บ) */
+.pro-empty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:56px 16px}
+.pro-empty-ic{width:72px;height:72px;border-radius:24px;display:flex;align-items:center;justify-content:center;font-size:2rem;background:var(--pro-surface);margin-bottom:14px}
+.pro-empty-t{font-size:1rem;font-weight:800;color:var(--text-main)}
+.pro-empty-s{font-size:.8125rem;color:var(--pro-muted);margin-top:4px;max-width:32ch}
+.pro-empty-btn{margin-top:16px;padding:9px 20px;border-radius:14px;background:var(--pro-on);color:var(--pro-on-text);font-weight:800;font-size:.8125rem;border:0;cursor:pointer}
+/* ข้อความแจ้งเตือน */
+#toast{border-radius:14px;padding:10px 16px 10px 14px;max-width:min(92vw,520px);white-space:normal;text-align:left;font-size:.875rem;line-height:1.4;border-left:4px solid #818cf8}
+#toast[data-kind="ok"]{border-left-color:#10b981}
+#toast[data-kind="warn"]{border-left-color:#f59e0b}
+#toast[data-kind="err"]{border-left-color:#f43f5e}
+@media (min-width:768px){#toast{bottom:28px !important}}
+/* เมนูล่างบนมือถือ */
+.pro-bnav-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;border-radius:14px;font-size:.75rem;font-weight:700;color:var(--pro-muted);position:relative;background:transparent;border:0;cursor:pointer;line-height:1.2}
+.pro-bnav-btn i{font-size:1.1rem}
+.pro-bnav-btn.pro-bnav-active{color:var(--pro-accent);background:var(--pro-hover)}
+#searchToggleBtn{display:none !important}
+@media (max-width:767px){
+  #mainTabsRow{display:none}
+  body{padding-bottom:92px !important}
+  #proSummary{padding-top:12px}
+}
+
+/* แก้ไขจากการตรวจภาพ */
+.pro-seg:empty{display:none !important}
+.pro-select.pro-desktop-only{display:none}
+@media (min-width:768px){.pro-select.pro-desktop-only{display:inline-flex}}
+html{background:var(--bg)}
+body{min-height:100vh}
+@media (max-width:767px){
+  .pro-select-cust{position:relative;width:40px;height:34px;padding:0;justify-content:center}
+  .pro-select-cust select{position:absolute;inset:0;width:100%;height:100%;opacity:0;max-width:none}
+}
+
+/* ---------- ระดับ 3: แผงรายละเอียดด้านขวา + มุมมองตาราง (เดสก์ท็อป ≥1024px) ---------- */
+.mobile-card .pro-card-head + div > .section-banner:first-child{margin-top:12px}
+@media (min-width:1024px){
+  #detailModal,#specDetailModal{align-items:stretch !important;justify-content:flex-end !important}
+  #detailContent,#specDetailContent{width:min(480px,92vw) !important;max-width:none !important;height:100vh;max-height:100vh !important;border-radius:28px 0 0 28px !important;transform:translateX(104%) !important;transition:transform .35s cubic-bezier(.16,1,.3,1) !important;box-shadow:-18px 0 48px rgba(15,23,42,.28) !important}
+  #detailContent.modal-visible,#specDetailContent.modal-visible{transform:translateX(0) !important}
+  #detailHandle{display:none !important}
+  #detailContent > .px-6,#specDetailContent > .px-6{padding-top:28px}
+  #detailOverlay,#specDetailOverlay{backdrop-filter:none !important;background:rgba(15,23,42,.22) !important}
+}
+:root{--pro-sel:rgba(99,102,241,.16)}
+[data-theme="dark"]{--pro-sel:rgba(129,140,248,.24)}
+[data-theme="reading"]{--pro-sel:rgba(91,63,208,.14)}
+[data-theme="cyberpunk"]{--pro-sel:rgba(255,43,214,.22)}
+.pro-table-wrap{border-radius:16px;border:1px solid var(--pro-line);background:var(--card);overflow:auto;max-height:calc(100vh - 270px);min-height:240px;box-shadow:var(--shadow, 0 6px 24px rgba(15,23,42,.06))}
+.pro-table{width:100%;border-collapse:separate;border-spacing:0;font-size:.8125rem;color:var(--text-main)}
+.pro-table thead th{position:sticky;top:0;z-index:2;background:var(--pro-th-bg);text-align:left;font-size:.75rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--pro-muted);padding:11px 12px;border-bottom:1px solid var(--pro-line);white-space:nowrap;user-select:none}
+.pro-table thead th.pro-sortable{cursor:pointer}
+.pro-table thead th.pro-sortable:hover{color:var(--text-main)}
+.pro-table thead th.pro-sorted{color:var(--pro-accent)}
+.pro-table thead th .pro-ind{display:inline-block;margin-left:5px;font-size:.7rem;opacity:.9}
+.pro-table td{padding:10px 12px;border-bottom:1px solid var(--pro-line);vertical-align:middle}
+.pro-table tbody tr{cursor:pointer;transition:background .12s}
+.pro-table tbody tr:nth-child(even){background:var(--pro-surface)}
+.pro-table tbody tr:hover{background:var(--pro-hover)}
+.pro-table tbody tr.pro-tr-sel{background:var(--pro-sel)}
+.pro-table .pro-num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pro-table th.pro-num{text-align:right}
+.pro-t-part{font-weight:800;color:var(--pro-accent);white-space:nowrap}
+.pro-t-total{font-weight:900;color:var(--pro-c-total)}
+.pro-t-pack{color:var(--pro-c-pack);font-weight:700}
+.pro-t-dc{color:var(--pro-c-dc);font-weight:700}
+.pro-t-muted{color:var(--pro-muted)}
+.pro-t-chips{display:flex;flex-wrap:wrap;gap:4px}
+.pro-t-chip{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:999px;background:var(--pro-surface-2);color:var(--text-main);font-size:.75rem;font-weight:700;white-space:nowrap}
+.pro-t-chip i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.pro-t-note{display:flex;align-items:center;gap:6px;max-width:280px;font-weight:600;color:var(--pro-warn)}
+.pro-t-note span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pro-t-note.pro-t-extra{color:var(--pro-err)}
+
+.pro-drawer-x{display:none}
+@media (min-width:1024px){
+  #detailHandle,#specDetailHandle{display:block !important;height:0 !important;padding:0 !important;overflow:visible}
+  #detailHandle > #handleBar,#specDetailHandle > div{display:none !important}
+  .pro-drawer-x{display:flex;position:absolute;top:14px;right:16px;width:36px;height:36px;border-radius:12px;align-items:center;justify-content:center;background:var(--pro-surface-2);color:var(--text-main);border:0;cursor:pointer;z-index:11}
+  .pro-drawer-x:hover{background:var(--pro-hover)}
+}
+
+/* แบนเนอร์เตือนสำรองข้อมูล: อยู่ใต้หน้าต่างรายละเอียด และบนเดสก์ท็อปไม่บังช่องค้นหา */
+#backupBanner{z-index:45}
+@media (min-width:768px){#backupBanner{top:66px;left:50%;right:auto;width:min(560px,92vw);margin-left:calc(min(560px,92vw) / -2)}}
+
+/* เมนูล่าง: พื้นทึบขึ้น เนื้อหาด้านหลังไม่ทะลุตัวหนังสือ */
+:root{--pro-nav-bg:rgba(255,255,255,.96)}
+[data-theme="dark"]{--pro-nav-bg:rgba(15,23,42,.96)}
+[data-theme="reading"]{--pro-nav-bg:rgba(250,244,228,.97)}
+[data-theme="cyberpunk"]{--pro-nav-bg:rgba(14,6,32,.97)}
+#bottomNav{background:var(--pro-nav-bg) !important}
+
+/* สีตัวอักษรเน้น (เข้มกว่าสีเน้นพื้นผิว เพื่อให้อ่านได้บนแถวที่เลือก) */
+:root{--pro-accent-text:#4338ca}
+[data-theme="dark"]{--pro-accent-text:#a5b4fc}
+[data-theme="reading"]{--pro-accent-text:#4a32a8}
+[data-theme="cyberpunk"]{--pro-accent-text:#00f0ff}
+.pro-t-part,.pro-table thead th.pro-sorted{color:var(--pro-accent-text)}
+[data-theme="dark"] #toast{background:#4338ca}
+/* PRO-UI-END */
+
+    /* v5.57.0: แก้สไตล์ธีมมืดที่เขียนไว้สำหรับคลาส .dark ซึ่งแอปไม่เคยใส่ (ธีมใช้ data-theme บน body) — เดิมแท็บที่ไม่ได้เลือก, ปุ่มค้นหาที่เปิดอยู่ และชิป "ใส่" ใน Customer Spec เป็นสไตล์โหมดสว่างแม้อยู่ในธีมมืด */
+.main-tab-btn:not(.main-tab-active){color:var(--pro-muted)}
+body[data-theme="dark"] .main-tab-btn:not(.main-tab-active){background-color:#1e293b}
+body[data-theme="reading"] .main-tab-btn:not(.main-tab-active){background-color:var(--pro-surface)}
+body[data-theme="dark"] #searchToggleBtn.search-toggle-active{background-color:rgba(49,46,129,.5) !important;color:#a5b4fc !important}
+body[data-theme="dark"] .spec-chip-on{background-color:rgba(133,77,14,.3);color:#fde047;border:1px solid rgba(253,224,71,.3)}
+</style>
 </head>
 <body class="pb-16">
     <!-- Header ดีไซน์คลีน โมเดิร์น ไม่ทึบ -->
     <div class="sticky top-0 bg-white/70 dark:bg-slate-950/70 backdrop-blur-xl px-3 py-1.5 shadow-md z-40 border-b border-white/30 dark:border-slate-800/80 glass-panel premium-ring" id="header">
-        <div class="flex justify-between items-center">
-            
+        <div class="pro-header-inner">
+            <div class="pro-brand">
 <div class="flex items-center gap-2">
     <img src="./packing-logo.png" alt="PKG Packing" class="app-brand-logo" style="width:54px;height:36px;object-fit:cover;object-position:center;border-radius:8px;flex-shrink:0;display:block;" loading="eager" decoding="async">
     <div>
@@ -1181,20 +1438,7 @@ v5.56.0 BUGFIX BUILD
         </div>
     </div>
 </div>
-
-            <div class="flex gap-2">
-                <button onclick="toggleTheme()" class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 w-8 h-8 rounded-xl flex items-center justify-center active:scale-95 transition-transform">
-                    <i id="themeIcon" class="fas fa-moon text-sm"></i>
-                </button>
-                <button id="searchToggleBtn" onclick="handleHeaderSearchToggle()" class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 w-8 h-8 rounded-xl flex items-center justify-center active:scale-95 transition-transform">
-                    <i class="fas fa-search text-sm"></i>
-                </button>
-                <button onclick="handleHeaderAdd()" class="bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 text-white w-8 h-8 rounded-xl flex items-center justify-center shadow-md metal-btn active:scale-95 transition-transform">
-                    <i class="fas fa-plus text-sm"></i>
-                </button>
             </div>
-        </div>
-        <!-- ช่องค้นหา Collapse/Expand -->
         <div id="searchWrapper" style="max-height:0;opacity:0;overflow:hidden;transition:max-height 0.35s cubic-bezier(0.16,1,0.3,1),opacity 0.25s ease,margin 0.25s ease;">
             <div class="relative" style="padding-top:4px;">
                 <i class="fas fa-search absolute left-4 text-slate-400 pointer-events-none" style="top:50%;transform:translateY(-50%);margin-top:2px;"></i>
@@ -1210,13 +1454,10 @@ v5.56.0 BUGFIX BUILD
                 <button class="packing-sort-btn sort-btn sort-btn-active text-[10px] font-bold px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 transition-all" data-sort="newest" onclick="setSort('newest')">ล่าสุด</button>
                 <button class="packing-sort-btn sort-btn text-[10px] font-bold px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 transition-all" data-sort="partno" onclick="setSort('partno')">Part No</button>
                 <button class="packing-sort-btn sort-btn text-[10px] font-bold px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 transition-all" data-sort="customer" onclick="setSort('customer')">Customer</button>
-                <button id="resetFilterBtn" onclick="clearSearch();setSort('newest')" class="hidden ml-auto text-[10px] font-bold px-3 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/40 text-rose-500 dark:text-rose-400 transition-all">✕ ล้างตัวกรอง</button>
+                <button id="resetFilterBtn" onclick="proResetFilters('packing')" class="hidden ml-auto text-[10px] font-bold px-3 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/40 text-rose-500 dark:text-rose-400 transition-all">✕ ล้างตัวกรอง</button>
             </div>
         </div>
-    </div>
-
-    <!-- ช่องค้นหา Customer Spec Collapse/Expand -->
-    <div id="specSearchWrapper" class="px-3" style="max-height:0;opacity:0;overflow:hidden;transition:max-height 0.35s cubic-bezier(0.16,1,0.3,1),opacity 0.25s ease,margin 0.25s ease;">
+    <div id="specSearchWrapper" style="max-height:0;opacity:0;overflow:hidden;transition:max-height 0.35s cubic-bezier(0.16,1,0.3,1),opacity 0.25s ease,margin 0.25s ease;">
         <div class="relative" style="padding-top:4px;">
             <i class="fas fa-search absolute left-4 text-slate-400 pointer-events-none" style="top:50%;transform:translateY(-50%);margin-top:2px;"></i>
             <input type="text" id="specSearchInput" oninput="filterCustomerSpec()" placeholder="ค้นหา Part No, Customer, CUST P/N หรือ Special Requirement..."
@@ -1231,21 +1472,55 @@ v5.56.0 BUGFIX BUILD
             <button class="spec-sort-btn sort-btn sort-btn-active text-[10px] font-bold px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 transition-all" data-sort="customer" onclick="setSpecSort('customer')">Customer</button>
             <button class="spec-sort-btn sort-btn text-[10px] font-bold px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 transition-all" data-sort="partno" onclick="setSpecSort('partno')">Part No</button>
             <button class="spec-sort-btn sort-btn text-[10px] font-bold px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 transition-all" data-sort="newest" onclick="setSpecSort('newest')">ล่าสุด</button>
-            <button id="resetSpecFilterBtn" onclick="clearSpecSearch();setSpecSort('customer')" class="hidden ml-auto text-[10px] font-bold px-3 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/40 text-rose-500 dark:text-rose-400 transition-all">✕ ล้างตัวกรอง</button>
+            <button id="resetSpecFilterBtn" onclick="proResetFilters('spec')" class="hidden ml-auto text-[10px] font-bold px-3 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/40 text-rose-500 dark:text-rose-400 transition-all">✕ ล้างตัวกรอง</button>
+        </div>
+    </div>
+            <div class="flex gap-2 pro-actions">
+                <button onclick="toggleTheme()" class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 w-8 h-8 rounded-xl flex items-center justify-center active:scale-95 transition-transform">
+                    <i id="themeIcon" class="fas fa-moon text-sm"></i>
+                </button>
+                <button id="searchToggleBtn" onclick="handleHeaderSearchToggle()" class="pro-mobile-only bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 w-8 h-8 rounded-xl flex items-center justify-center active:scale-95 transition-transform">
+                    <i class="fas fa-search text-sm"></i>
+                </button>
+                <button onclick="handleHeaderAdd()" class="bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 text-white w-8 h-8 rounded-xl flex items-center justify-center shadow-md metal-btn active:scale-95 transition-transform">
+                    <i class="fas fa-plus text-sm"></i>
+                </button>
+                <button id="headerSettingsBtn" onclick="openSettingsModal()" title="ตั้งค่า" aria-label="ตั้งค่า" class="pro-desktop-only bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 w-8 h-8 rounded-xl items-center justify-center active:scale-95 transition-all relative">
+                    <i class="fas fa-cog text-sm"></i>
+                    <span id="syncFailDot2" class="hidden absolute -top-1 -right-1 w-2.5 h-2.5 bg-rose-500 rounded-full border-2 border-white dark:border-slate-950"></span>
+                </button>
+            </div>
         </div>
     </div>
 
+
     <!-- v5.56.0: Public Read / Protected Write / No periodic auto-refresh -->
     <!-- Main Tabs -->
-    <div class="px-3 pt-3 flex gap-2">
+    <div id="mainTabsRow" class="px-3 pt-3 flex gap-2">
         <button id="mainTabBtnPacking" onclick="switchMainTab('packing')" class="main-tab-btn main-tab-active flex-1 py-2 rounded-xl text-xs font-bold transition-all">📦 Packing List</button>
         <button id="mainTabBtnSpec" onclick="switchMainTab('spec')" class="main-tab-btn flex-1 py-2 rounded-xl text-xs font-bold transition-all">📋 Customer Spec</button>
     </div>
 
     <!-- Main Content: Packing List -->
+    <!-- v5.57.0: แถบสรุป (จำนวน / สถานะซิงค์ / เรียง) + ตัวกรองลูกค้า -->
+    <div id="proSummary" class="px-3">
+        <div class="pro-sum-row">
+            <div id="proSumCount" class="pro-sum-count"></div>
+            <div class="pro-sum-tools">
+                <button id="proSyncPill" type="button" class="pro-pill pro-pill-idle" onclick="openSettingsModal()" title="สถานะการซิงค์"><span class="pro-pill-dot"></span><span id="proSyncText">-</span></button>
+                <label class="pro-select pro-desktop-only" title="เรียงตาม"><i class="fas fa-arrow-down-short-wide"></i><select id="proSortSelect" onchange="proSetSort(this.value)" aria-label="เรียงตาม"></select></label>
+                <div id="proViewToggle" class="pro-seg pro-wide-only" role="group" aria-label="มุมมอง"></div>
+            </div>
+        </div>
+        <div id="proChipRow" class="pro-chip-row">
+            <div id="proChips" class="pro-chips" role="group" aria-label="กรองตามลูกค้า"></div>
+            <label class="pro-select pro-select-cust" title="เลือกลูกค้า"><i class="fas fa-user-tag"></i><select id="proCustSelect" onchange="proSetCustomer(currentMainTab, this.value)" aria-label="เลือกลูกค้า"></select></label>
+        </div>
+    </div>
     <div class="p-3" id="packingTabContent">
         <div id="resultCount" class="text-[11px] font-bold mb-4 uppercase tracking-wider text-slate-400 dark:text-slate-500 text-center">กำลังโหลด...</div>
         <div id="cardContainer" class="space-y-1"></div>
+            <div id="proTablePacking" class="hidden"></div>
     </div>
 
     <!-- Main Content: Customer Packing Spec -->
@@ -1253,13 +1528,16 @@ v5.56.0 BUGFIX BUILD
         <input type="file" id="importSpecInputCSV" class="hidden" accept=".csv" onchange="importSpecFromCSV(event)">
         <div id="specResultCount" class="text-[11px] font-bold mb-3 uppercase tracking-wider text-slate-400 dark:text-slate-500 text-center"></div>
         <div id="specCardContainer" class="space-y-2"></div>
+            <div id="proTableSpec" class="hidden"></div>
     </div>
 
     <!-- Bottom Navigation Settings -->
     <div id="bottomNav" class="fixed bottom-2 left-3 right-3 bg-white/75 dark:bg-slate-950/75 backdrop-blur-xl border border-white/40 dark:border-slate-800 px-2 py-2 rounded-2xl flex z-40 shadow-xl glass-panel premium-ring">
-        <button onclick="openSettingsModal()" class="relative w-full py-2 bg-gradient-to-r from-slate-700 to-slate-900 text-white rounded-xl font-bold text-xs shadow-sm metal-btn active:scale-95 transition-transform flex items-center justify-center gap-2">
-            <i class="fas fa-cog"></i> SETTINGS
-            <span id="syncFailDot" class="hidden absolute -top-1 -right-1 w-2.5 h-2.5 bg-rose-500 rounded-full border-2 border-white dark:border-slate-950"></span>
+        <button id="bnavPacking" type="button" onclick="switchMainTab('packing')" class="pro-bnav-btn pro-bnav-active"><i class="fas fa-box"></i><span>รายการ</span></button>
+        <button id="bnavSpec" type="button" onclick="switchMainTab('spec')" class="pro-bnav-btn" title="Customer Spec" aria-label="Customer Spec"><i class="fas fa-clipboard-list"></i><span>Spec</span></button>
+        <button id="bnavSearch" type="button" onclick="handleHeaderSearchToggle()" class="pro-bnav-btn"><i class="fas fa-search"></i><span>ค้นหา</span></button>
+        <button id="bnavSettings" type="button" onclick="openSettingsModal()" class="pro-bnav-btn"><i class="fas fa-cog"></i><span>ตั้งค่า</span>
+            <span id="syncFailDot" class="hidden absolute top-1 right-3 w-2.5 h-2.5 bg-rose-500 rounded-full border-2 border-white dark:border-slate-950"></span>
         </button>
         <input type="file" id="importInputCSV" class="hidden" accept=".csv" onchange="importFromCSV(event)">
         <input type="file" id="importInputJSON" class="hidden" accept=".json" onchange="importFromJSON(event)">
@@ -1312,7 +1590,7 @@ v5.56.0 BUGFIX BUILD
             <div id="sheetsSyncStatus" class="text-[11px] text-slate-400 dark:text-slate-500"></div>
           </div>
           <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700">
-            <div class="text-xs font-bold text-slate-500 dark:text-slate-400 mb-1 flex items-center gap-1"><i class="fa-solid fa-chart-simple"></i> Sync Diagnostics — Packing List</div>
+            <div class="text-xs font-bold text-slate-500 dark:text-slate-400 mb-1 flex items-center gap-1"><i class="fa-solid fa-chart-column"></i> Sync Diagnostics — Packing List</div>
             <div id="packingSyncDiag" class="text-[11px] text-slate-500 dark:text-slate-400 divide-y divide-slate-100 dark:divide-slate-700"></div>
           </div>
           <button id="btnUndoOperation" onclick="undoLastOperation()" class="hidden w-full py-3 rounded-2xl bg-amber-500 text-white font-bold text-xs"><span>↩️ ย้อนกลับ</span></button>
@@ -1330,7 +1608,7 @@ v5.56.0 BUGFIX BUILD
             </div>
             <div id="specSheetsSyncStatus" class="text-[11px] text-slate-400 dark:text-slate-500 mb-2"></div>
             <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700 mb-2">
-              <div class="text-xs font-bold text-slate-500 dark:text-slate-400 mb-1 flex items-center gap-1"><i class="fa-solid fa-chart-simple"></i> Sync Diagnostics — Customer Spec</div>
+              <div class="text-xs font-bold text-slate-500 dark:text-slate-400 mb-1 flex items-center gap-1"><i class="fa-solid fa-chart-column"></i> Sync Diagnostics — Customer Spec</div>
               <div id="specSyncDiag" class="text-[11px] text-slate-500 dark:text-slate-400 divide-y divide-slate-100 dark:divide-slate-700"></div>
             </div>
             <button id="btnUndoSpecOperation" onclick="undoLastSpecOperation()" class="hidden w-full py-3 rounded-2xl bg-amber-500 text-white font-bold text-xs"><span>↩️ ย้อนกลับ Customer Spec</span></button>
@@ -1377,6 +1655,7 @@ v5.56.0 BUGFIX BUILD
             <!-- Swipe Handle -->
             <div id="detailHandle" class="pt-4 pb-2 flex justify-center cursor-grab active:cursor-grabbing select-none touch-none" style="position:sticky;top:0;z-index:10;background:inherit;">
                 <div class="w-12 h-1.5 bg-slate-200 dark:bg-slate-600 rounded-full transition-colors duration-150" id="handleBar"></div>
+                <button type="button" class="pro-drawer-x" onclick="closeDetailModal()" aria-label="ปิด"><i class="fas fa-xmark"></i></button>
             </div>
             <div class="px-6 pb-6">
                 <div id="detailViewBody" class="text-slate-900 dark:text-white"></div>
@@ -1599,8 +1878,9 @@ v5.56.0 BUGFIX BUILD
     <div id="specDetailModal" class="fixed inset-0 z-50 flex items-end justify-center invisible-modal transition-all duration-300">
         <div class="absolute inset-0 bg-slate-950/40 backdrop-blur-sm opacity-0 transition-opacity duration-300" id="specDetailOverlay" onclick="closeSpecDetailModal()"></div>
         <div class="bg-white dark:bg-slate-900 w-full rounded-t-[32px] shadow-2xl z-50 max-h-[88vh] overflow-y-auto modal-animate-up" id="specDetailContent">
-            <div class="pt-4 pb-2 flex justify-center select-none">
+            <div id="specDetailHandle" class="pt-4 pb-2 flex justify-center select-none" style="position:sticky;top:0;z-index:10;background:inherit;">
                 <div class="w-12 h-1.5 bg-slate-200 dark:bg-slate-600 rounded-full"></div>
+                <button type="button" class="pro-drawer-x" onclick="closeSpecDetailModal()" aria-label="ปิด"><i class="fas fa-xmark"></i></button>
             </div>
             <div class="px-6 pb-6">
                 <div id="specDetailBody" class="text-slate-900 dark:text-white"></div>
@@ -1659,7 +1939,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         let formDirty = false;
 
         // ─── App Version (แก้ที่นี่จุดเดียวเมื่ออัพเดท) ───────────────────────
-        const APP_VERSION = 'v5.56.64';
+        const APP_VERSION = 'v5.57.0';
 
         // v5.56.4: โหมดประหยัดพลัง — ผู้ใช้สลับเองได้ใน Settings, และเดาให้อัตโนมัติตอนเปิดแอปครั้งแรก
         // จากสัญญาณสเปกเครื่องเท่าที่เบราว์เซอร์ยอมบอก (ไม่รองรับทุกเครื่อง/ทุกเบราว์เซอร์ โดยเฉพาะ iOS Safari
@@ -1793,6 +2073,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         function showToast(msg, icon = '✅') {
             const t = document.getElementById('toast');
             t.textContent = icon + ' ' + msg;
+            t.dataset.kind = /✅|✓|☁/.test(icon) ? 'ok' : /⚠|ℹ/.test(icon) ? 'warn' : /❌|🔴|🚫|✖/.test(icon) ? 'err' : 'info';
             t.classList.add('show');
             clearTimeout(toastTimer);
             toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
@@ -1864,6 +2145,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         function handleHeaderSearchToggle() {
             if (currentMainTab === 'spec') toggleSpecSearch();
             else toggleSearch();
+            proUpdateBottomNav();
         }
 
         // v5.56.0: จำสถานะพับ/กางของแต่ละการ์ด Customer Spec ในเซสชันนี้ (ตาม index ใน CUSTOMER_SPEC_DATA)
@@ -1881,42 +2163,25 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             countEl.innerText = `พบ ${list.length} / ${CUSTOMER_SPEC_DATA.length} customer · ${formatTabTotals('spec')}`;
             updateHeaderStats();
             const btnR = document.getElementById('resetSpecFilterBtn');
-            if (btnR) btnR.classList.toggle('hidden', !hlQuery && currentSpecSort === 'customer');
+            if (btnR) btnR.classList.toggle('hidden', !hlQuery && currentSpecSort === 'customer' && !proCustFilter.spec);
+            proShowContainers('spec', proTableMode('spec') && list.length > 0); // v5.57.0
             if (list.length === 0) {
-                container.innerHTML = `<div class="text-center py-20 text-slate-400 dark:text-slate-500 font-semibold text-sm">ไม่พบข้อมูลที่ตรงกับการค้นหา</div>`;
+                container.innerHTML = proEmptyHtml(CUSTOMER_SPEC_DATA.length === 0 ? 'empty' : 'noresult', 'spec');
                 return;
             }
+            if (proTableMode('spec')) { renderProTable('spec', list, hlQuery); container.innerHTML = ''; return; }
+            const proAnyDotSp = list.some(it => it.cs && it.cs !== '-');
             container.innerHTML = list.map(item => {
                 const idx = CUSTOMER_SPEC_DATA.indexOf(item);
                 const hasQty = (item.ut || 0) > 0 || (item.pk || 0) > 0 || (item.tt || 0) > 0 || (item.dc && item.dc !== '-');
                 const expanded = hlQuery ? true : specExpandedIndices.has(idx); // v5.56.0: ค้นหาอยู่ให้กางอัตโนมัติ จะได้เห็นบริบทที่ match (เช่น match ใน Special Requirement ที่ซ่อนอยู่ตอนพับ)
+                const spDot = item.cs && item.cs !== '-' ? `<span class="color-dot" style="background-color: ${colorMap[item.cs] || 'transparent'}"></span>` : (proAnyDotSp ? '<span class="color-dot pro-dot-ph" aria-hidden="true"></span>' : '');
+                const spChevron = `<button onclick="event.stopPropagation();toggleSpecCardExpand(${idx})" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 flex items-center justify-center active:scale-95 transition-transform shrink-0" aria-label="ขยาย/ย่อ"><i class="fas fa-chevron-${expanded ? 'up' : 'down'} text-xs"></i></button>`;
                 return `
-                <div class="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-2xl p-3.5 shadow-sm cursor-pointer active:scale-[0.99] transition-transform" onclick="openSpecDetail(${idx})">
-                    <div class="flex items-start justify-between gap-2 ${expanded ? 'mb-2' : ''}">
-                        <div class="flex-1 text-center">
-                            <div class="font-extrabold text-xl tracking-tight flex items-baseline justify-center gap-2 flex-wrap">
-                                ${item.cs && item.cs !== '-' ? `<span class="color-dot self-center" style="background-color: ${colorMap[item.cs] || 'transparent'}"></span>` : ''}<span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 dark:from-indigo-300 dark:via-violet-300 dark:to-fuchsia-300">${highlightSpec(item.pn || item.c, hlQuery)}</span>${item.pn ? `<span class="text-slate-400 dark:text-slate-500 text-sm font-semibold">· ${highlightSpec(item.c, hlQuery)}</span>` : ''}
-                            </div>
-                            ${hasQty ? `
-                            <div class="mt-1.5 flex justify-center">
-                                <span class="px-3 py-1 rounded-xl text-[10px] whitespace-nowrap inline-flex items-center gap-1.5 font-bold premium-chip">
-                                    <span class="text-slate-500 dark:text-slate-400">UNIT: <span class="font-extrabold">${item.ut || 0}</span></span>
-                                    <span class="text-slate-300 dark:text-slate-700">|</span>
-                                    <span class="text-sky-500 dark:text-sky-400">PACK: <span class="font-extrabold">${item.pk || 0}</span></span>
-                                    <span class="text-slate-300 dark:text-slate-700">|</span>
-                                    <span class="text-fuchsia-600 dark:text-fuchsia-400">TOTAL: <span class="font-extrabold">${item.tt || 0}</span></span>
-                                    ${item.dc && item.dc !== '-' ? `<span class="text-slate-300 dark:text-slate-700">|</span><span class="text-emerald-600 dark:text-emerald-400 font-bold">DC: ${escapeHtml(item.dc)}</span>` : ''}
-                                </span>
-                            </div>` : ''}
-                        </div>
-                        <div class="flex items-center gap-2 shrink-0">
-                            <button onclick="event.stopPropagation();toggleSpecCardExpand(${idx})" class="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 flex items-center justify-center active:scale-95 transition-transform">
-                                <i class="fas fa-chevron-${expanded ? 'up' : 'down'} text-[11px]"></i>
-                            </button>
-                        </div>
-                    </div>
+                <div class="mobile-card premium-ring" onclick="openSpecDetail(${idx})">
+                    ${proCardHeadHtml(spDot, highlightSpec(item.pn || item.c, hlQuery), item.pn ? highlightSpec(item.c, hlQuery) : '', proStatsHtml(item.ut, item.pk, item.tt, item.dc), spChevron)}
                     <div class="${expanded ? '' : 'hidden'}">
-                        <div class="text-[11px] font-black text-white bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 px-3 py-1.5 rounded-xl uppercase tracking-wider mb-2 inline-block shadow-lg section-banner">
+                        <div class="text-xs font-black text-white bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 px-3 py-1.5 rounded-xl uppercase tracking-wider mb-2 inline-block shadow-lg section-banner">
                             <i class="fas fa-layer-group mr-1"></i> Packing Details / รายละเอียดสเปกบรรจุ
                         </div>
                         <div class="grid grid-cols-2 gap-1.5 mb-3">
@@ -1928,10 +2193,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                             ${specBadge(item.af, 'Aluminum Foil Bag')}
                             ${specBadge(item.pv, 'Plastic Vacuum Bag')}
                             ${specBadge(!!item.su, 'Surface', item.su ? escapeHtml(item.su) : '-', true)}
-                            <div class="spec-badge spec-badge-fit col-span-2"><span class="spec-lbl">CUST P/N:</span><span class="font-bold text-indigo-500 dark:text-indigo-400">${item.cp ? highlightSpec(item.cp, hlQuery) : '-'}</span></div>
+                            ${item.cp ? `<div class="spec-badge spec-badge-fit col-span-2"><span class="spec-lbl">CUST P/N:</span><span class="font-bold text-indigo-500 dark:text-indigo-400">${highlightSpec(item.cp, hlQuery)}</span></div>` : ''}
                         </div>
                         <div class="pt-2 border-t border-slate-100 dark:border-slate-800">
-                            <div class="text-[11px] font-black text-white bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 px-3 py-1.5 rounded-xl uppercase tracking-wider mb-2 inline-block shadow-lg section-banner">
+                            <div class="text-xs font-black text-white bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 px-3 py-1.5 rounded-xl uppercase tracking-wider mb-2 inline-block shadow-lg section-banner">
                                 <i class="fas fa-tags mr-1"></i> บาร์โค้ด / สติ๊กเกอร์ที่ต้องติดหน้า Pack
                             </div>
                             <div class="spec-badge bc-box w-full"><div class="bc-row">
@@ -2019,10 +2284,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             } else {
                 result = sortSpecData(CUSTOMER_SPEC_DATA);
             }
+            if (proCustFilter.spec) result = result.filter(it => proNorm(it.c) === proCustFilter.spec); // v5.57.0
             renderCustomerSpecCards(result, tokens.length ? q : '');
         }
 
         function switchMainTab(tab) {
+            document.body.dataset.mainTab = tab; setTimeout(function () { updateProSummary(); }, 0); // v5.57.0: ใช้กับสไตล์เดสก์ท็อป (ช่องค้นหาที่หัวแอปตามแท็บ)
             currentMainTab = tab;
             try { updateHeaderStats(); } catch (e) {}
             const btnPacking = document.getElementById('mainTabBtnPacking');
@@ -2140,7 +2407,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                     <div class="detail-row flex justify-between py-2.5 items-center"><span class="label-style">Total Qty</span><span class="text-xl font-extrabold text-indigo-600 dark:text-indigo-400">${item.tt || 0}</span></div>
                     <div class="detail-row flex justify-between py-2.5"><span class="label-style">DC Format</span><span class="font-bold text-emerald-500">${!item.dc || item.dc === '-' ? '-' : escapeHtml(item.dc)}</span></div>
                 </div>
-                <div class="text-[11px] font-black text-white bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 px-3 py-1.5 rounded-xl uppercase tracking-wider mb-2 inline-block shadow-lg section-banner">
+                <div class="text-xs font-black text-white bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 px-3 py-1.5 rounded-xl uppercase tracking-wider mb-2 inline-block shadow-lg section-banner">
                     <i class="fas fa-layer-group mr-1"></i> Packing Details / รายละเอียดสเปกบรรจุ
                 </div>
                 <div class="grid grid-cols-2 gap-1.5 mb-4">
@@ -2153,7 +2420,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                     ${specBadge(item.pv, 'Plastic Vacuum Bag')}
                     ${specBadge(!!item.su, 'Surface', item.su ? escapeHtml(item.su) : '-', true)}
                 </div>
-                <div class="text-[11px] font-black text-white bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 px-3 py-1.5 rounded-xl uppercase tracking-wider mb-2 inline-block shadow-lg section-banner">
+                <div class="text-xs font-black text-white bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 px-3 py-1.5 rounded-xl uppercase tracking-wider mb-2 inline-block shadow-lg section-banner">
                     <i class="fas fa-tags mr-1"></i> บาร์โค้ด / สติ๊กเกอร์ที่ต้องติดหน้า Pack
                 </div>
                 <div class="spec-badge bc-box w-full mb-4"><div class="bc-row">
@@ -2164,7 +2431,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                     ${hasColorSticker ? `<span class="status-pill ${getColorStickerPillStyle(item.cs)}"><span class="color-dot mr-1.5" style="background-color:${colorHex}"></span>สติ๊กเกอร์สี: ${escapeHtml(item.cs)}</span>` : ''}
                     ${!(item.rh || item.bc || item.ee || item.fw || hasColorSticker) ? `<span class="text-slate-400 text-xs">ไม่มีรายการที่ต้องติด</span>` : ''}
                 </div></div>
-                <div class="text-[11px] font-black text-white bg-gradient-to-r from-rose-600 via-red-700 to-orange-700 px-3 py-1.5 rounded-xl uppercase tracking-wider mb-2 inline-block shadow-lg section-banner banner-clear">
+                <div class="text-xs font-black text-white bg-gradient-to-r from-rose-600 via-red-700 to-orange-700 px-3 py-1.5 rounded-xl uppercase tracking-wider mb-2 inline-block shadow-lg section-banner banner-clear">
                     <i class="fas fa-triangle-exclamation mr-1"></i> Special Requirement
                 </div>
                 <div class="mt-0 p-3 bg-red-50 dark:bg-red-950/20 rounded-xl border border-red-100 dark:border-red-900/40">
@@ -2178,11 +2445,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             const modal = document.getElementById('specDetailModal');
             const overlay = document.getElementById('specDetailOverlay');
             const content = document.getElementById('specDetailContent');
-            modal.classList.add('visible-modal');
+            modal.classList.add('visible-modal'); proMarkSelected('spec', index);
             setTimeout(() => { overlay.classList.add('opacity-100'); content.classList.add('modal-visible'); }, 10);
         }
 
         function closeSpecDetailModal() {
+            proMarkSelected('spec', null); // v5.57.0
             const content = document.getElementById('specDetailContent');
             const overlay = document.getElementById('specDetailOverlay');
             content.classList.remove('modal-visible');
@@ -2579,6 +2847,7 @@ const FIELD_ORDER = ["Part No", "Customer", "CustPN", "Unit Qty", "QtyPack", "Qu
             return `Part No ${t.parts} · Customer ${t.customers}`;
         }
         function updateHeaderStats() {
+            queueMicrotask(function () { if (typeof updateProSummary === 'function') updateProSummary(); }); // v5.57.0
             const tab = (typeof currentMainTab !== 'undefined' && currentMainTab === 'spec') ? 'spec' : 'packing';
             const hasData = tab === 'spec' ? (CUSTOMER_SPEC_DATA || []).length > 0 : packingData.length > 0;
             const t = getTabTotals(tab);
@@ -2591,6 +2860,7 @@ const FIELD_ORDER = ["Part No", "Customer", "CustPN", "Unit Qty", "QtyPack", "Qu
             if (data === null || data === undefined) { const r = computePackingResult(); data = r.list; hlQuery = r.query; }
             updateHeaderStats();
             const container = document.getElementById('cardContainer');
+            proShowContainers('packing', proTableMode('packing') && data.length > 0); // v5.57.0
             const isFiltered = data.length !== packingData.length;
             lastFilteredData = isFiltered ? data : null;
             // show/hide export filtered button
@@ -2606,22 +2876,13 @@ const FIELD_ORDER = ["Part No", "Customer", "CustPN", "Unit Qty", "QtyPack", "Qu
 
             if (data.length === 0) {
                 const isSearching = hlQuery || (lastFilteredData !== null);
-                container.innerHTML = isSearching
-                    ? `<div class="text-center py-20">
-                        <div class="text-4xl mb-3">🔍</div>
-                        <div class="text-slate-400 dark:text-slate-500 font-bold text-sm">ไม่พบผลการค้นหา</div>
-                        <div class="text-slate-300 dark:text-slate-600 text-xs mt-1">ลองค้นหาด้วยคำอื่น</div>
-                       </div>`
-                    : `<div class="text-center py-20">
-                        <div class="text-5xl mb-3">📦</div>
-                        <div class="text-slate-400 dark:text-slate-500 font-bold text-sm">ยังไม่มีข้อมูลสเปค</div>
-                        <div class="text-slate-300 dark:text-slate-600 text-xs mt-1 mb-4">กดปุ่ม + เพื่อเพิ่มรายการแรก</div>
-                        <button onclick="openModal()" class="px-5 py-2 bg-indigo-600 text-white rounded-xl font-bold text-xs shadow-md active:scale-95 transition-transform">+ เพิ่มรายการแรก</button>
-                       </div>`;
+                container.innerHTML = proEmptyHtml(isSearching ? 'noresult' : 'empty', 'packing');
                 return;
             }
 
             const sorted = getSortedData(data);
+            if (proTableMode('packing')) { renderProTable('packing', sorted, hlQuery); container.innerHTML = ''; return; } // v5.57.0
+            const proAnyDot = sorted.some(it => it.ColorSticker && it.ColorSticker !== '-'); // v5.57.0: จัด Part No ให้ตรงแนวเดียวกันเมื่อบางใบมีจุดสี
             sorted.forEach((item, i) => {
                 const actualIndex = packingData.indexOf(item);
                 const card = document.createElement('div');
@@ -2663,42 +2924,38 @@ const FIELD_ORDER = ["Part No", "Customer", "CustPN", "Unit Qty", "QtyPack", "Qu
                 
                 const hasActiveStatus = toBool(item.PrintAuto) || toBool(item.BcCust) || toBool(item.BcEE) || (item.ColorSticker && item.ColorSticker !== '-') || toBool(item.FourW);
                 
+                const showEmpty = packingShowEmpty.has(actualIndex);
+                const kvDefs = [
+                    ['SIZE BAGGING', optPill('SizeBagging', item['SizeBagging']), item['SizeBagging'], false],
+                    ['HUMCARD', optPill('HumCard', item['HumCard']), item['HumCard'], false],
+                    ['PACKMODEL', optPill('PackModel', item['PackModel']), item['PackModel'], false],
+                    ['PAPER', optPill('Paper', item['Paper']), item['Paper'], false],
+                    ['SURFACE', escapeHtml(item['Surface']), item['Surface'], false],
+                    ['PCB WEIGHT', escapeHtml(item['PcbWeight']) + ' G', item['PcbWeight'], false],
+                    ['BAG SIZE', `<span class="text-emerald-700 dark:text-emerald-300">${escapeHtml(item['BagSize'])}</span>`, item['BagSize'], true],
+                    ['CUST P/N', `<span class="text-indigo-600 dark:text-indigo-300">${item['CustPN'] ? highlight(item['CustPN'], hlQuery) : ''}</span>`, item['CustPN'], true]
+                ];
+                const kvShown = kvDefs.filter(d => showEmpty || !proIsEmpty(d[2]));
+                const kvHiddenCount = kvDefs.length - kvDefs.filter(d => !proIsEmpty(d[2])).length;
+                const kvHtml = kvShown.map(d => `<div class="pro-kv${d[3] ? ' pro-kv-wide' : ''}"><span class="pro-kv-k">${d[0]}</span><span class="pro-kv-v">${proIsEmpty(d[2]) ? '-' : d[1]}</span></div>`).join('');
+                const moreBtn = kvHiddenCount > 0
+                    ? `<button type="button" class="pro-more" onclick="event.stopPropagation();togglePackingEmpty(${actualIndex})"><i class="fas fa-${showEmpty ? 'eye-slash' : 'eye'}"></i> ${showEmpty ? 'ซ่อนช่องว่าง' : 'แสดงช่องว่าง (' + kvHiddenCount + ')'}</button>`
+                    : '';
+                const dotHtml = item.ColorSticker && item.ColorSticker !== '-' ? `<span class="color-dot" style="background-color: ${colorHex}"></span>` : (proAnyDot ? '<span class="color-dot pro-dot-ph" aria-hidden="true"></span>' : '');
+                const chevronHtml = `<button data-expand-toggle class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 flex items-center justify-center active:scale-95 transition-transform shrink-0" aria-label="ขยาย/ย่อ"><i class="fas fa-chevron-${isExpanded ? 'up' : 'down'} text-xs"></i></button>`;
+
                 card.innerHTML = `
-                    <div class="flex justify-between items-start mb-2">
-                        <div class="flex-1 text-center">
-                            <div class="font-extrabold text-xl tracking-tight flex items-baseline justify-center gap-2 flex-wrap">
-                                ${item.ColorSticker && item.ColorSticker !== '-' ? `<span class="color-dot self-center" style="background-color: ${colorHex}"></span>` : ''}<span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 dark:from-indigo-300 dark:via-violet-300 dark:to-fuchsia-300">${highlight(item['Part No'], hlQuery)}</span><span class="text-slate-400 dark:text-slate-500 text-sm font-semibold">· ${highlight(item['Customer'], hlQuery)}</span>
-                            </div>
-                            ${hasQty ? `
-                            <div class="text-slate-400 dark:text-slate-500 text-[10px] font-bold uppercase tracking-wider flex items-center justify-center gap-2 flex-wrap">
-                                <span class="px-3 py-1 rounded-xl text-[10px] whitespace-nowrap inline-flex items-center gap-1.5 font-bold premium-chip">${upperRightSpecHTML}</span>
-                            </div>` : ''}
-                        </div>
-                        <div class="flex items-center gap-2 shrink-0">
-                            <button data-expand-toggle class="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 flex items-center justify-center active:scale-95 transition-transform">
-                                <i class="fas fa-chevron-${isExpanded ? 'up' : 'down'} text-[11px]"></i>
-                            </button>
-                        </div>
-                    </div>
+                    ${proCardHeadHtml(dotHtml, highlight(item['Part No'], hlQuery), highlight(item['Customer'], hlQuery), proStatsHtml(item['Unit Qty'], item['QtyPack'], item['QuantityTotal'], item['DCFormat']), chevronHtml)}
                     <div data-card-body class="${isExpanded ? '' : 'hidden'}">
-                        <div class="text-[11px] font-black text-white bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 px-3 py-1.5 rounded-xl uppercase tracking-wider mb-2 mt-3 inline-block shadow-lg section-banner">
+                        <div class="text-xs font-black text-white bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 px-3 py-1.5 rounded-xl uppercase tracking-wider mb-2 mt-3 inline-block shadow-lg section-banner">
                             <i class="fas fa-layer-group mr-1"></i> Packing Details / รายละเอียดสเปกบรรจุ
                         </div>
-                        
-                        <div class="grid grid-cols-2 gap-1.5 mb-3">
-                            <div class="spec-badge spec-badge-fit" ${fitStyle('SIZE BAGGING:', item['SizeBagging'])}><span class="spec-lbl">SIZE BAGGING:</span>${optPill('SizeBagging', item['SizeBagging'])}</div>
-                            <div class="spec-badge spec-badge-fit" ${fitStyle('HUMCARD:', formatHumCard(item['HumCard']))}><span class="spec-lbl">HUMCARD:</span>${optPill('HumCard', item['HumCard'])}</div>
-                            <div class="spec-badge spec-badge-fit" ${fitStyle('PACKMODEL:', fmtPackModel(item['PackModel']))}><span class="spec-lbl">PACKMODEL:</span>${optPill('PackModel', item['PackModel'])}</div>
-                            <div class="spec-badge spec-badge-fit" ${fitStyle('PAPER:', item['Paper'])}><span class="spec-lbl">PAPER:</span>${optPill('Paper', item['Paper'])}</div>
-                            <div class="spec-badge spec-badge-fit" ${fitStyle('SURFACE:', item['Surface'])}><span class="spec-lbl">SURFACE:</span><span class="spec-val">${escapeHtml(item['Surface']) || '-'}</span></div>
-                            <div class="spec-badge spec-badge-fit" ${fitStyle('PCB WEIGHT:', (item['PcbWeight'] || 0) + ' G')}><span class="spec-lbl">PCB WEIGHT:</span><span class="spec-val">${escapeHtml(item['PcbWeight']) || 0} G</span></div>
-                            <div class="spec-badge spec-badge-fit col-span-2 w-full"><span class="spec-lbl">BAG SIZE:</span><span class="font-bold text-emerald-600 dark:text-emerald-400">${escapeHtml(item['BagSize']) || '-'}</span></div>
-                            <div class="spec-badge spec-badge-fit col-span-2"><span class="spec-lbl">CUST P/N:</span><span class="font-bold text-indigo-500 dark:text-indigo-400">${item['CustPN'] ? highlight(item['CustPN'], hlQuery) : '-'}</span></div>
-                        </div>
+                        ${kvShown.length ? `<div class="pro-kv-grid">${kvHtml}</div>` : `<div class="pro-nodata">ยังไม่ได้ระบุรายละเอียดสเปก</div>`}
+                        ${moreBtn}
 
                         ${hasActiveStatus ? `
                         <div class="pt-2 border-t border-slate-100 dark:border-slate-800">
-                            <div class="text-[11px] font-black text-white bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 px-3 py-1.5 rounded-xl uppercase tracking-wider mb-2 inline-block shadow-lg section-banner">
+                            <div class="text-xs font-black text-white bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 px-3 py-1.5 rounded-xl uppercase tracking-wider mb-2 inline-block shadow-lg section-banner">
                                 <i class="fas fa-tags mr-1"></i> บาร์โค้ด / สติ๊กเกอร์ที่ต้องติดหน้า Pack
                             </div>
                             <div class="spec-badge bc-box w-full"><div class="bc-row">
@@ -2710,7 +2967,7 @@ const FIELD_ORDER = ["Part No", "Customer", "CustPN", "Unit Qty", "QtyPack", "Qu
                             </div></div>
                         </div>
                         ` : ''}
-                        
+
                         ${packingNotesHtml(item, hlQuery)}
                     </div>
                 `;
@@ -2723,6 +2980,248 @@ const FIELD_ORDER = ["Part No", "Customer", "CustPN", "Unit Qty", "QtyPack", "Qu
                 }
                 container.appendChild(card);
             });
+        }
+
+        // ===== v5.57.0 Pro UI: แถบสรุป / ตัวกรองลูกค้า / สถานะซิงค์ / เมนูล่าง =====
+        const proCustFilter = { packing: null, spec: null };
+        const PRO_CHIP_MAX = 10;
+        function proNorm(s) { return cleanText(s).toUpperCase(); }
+        function proCustomers(tab) {
+            const map = new Map();
+            const rows = tab === 'spec' ? (CUSTOMER_SPEC_DATA || []) : (packingData || []);
+            rows.forEach(d => {
+                const raw = cleanText(tab === 'spec' ? d.c : d['Customer']); const k = proNorm(raw);
+                if (!k) return;
+                const e = map.get(k); if (e) e.count++; else map.set(k, { norm: k, label: raw, count: 1 });
+            });
+            return Array.from(map.values());
+        }
+        function proSetCustomer(tab, norm) {
+            proCustFilter[tab] = norm ? proNorm(norm) : null;
+            if (tab === 'spec') filterCustomerSpec(); else renderTable();
+        }
+        function proResetFilters(tab) {
+            proCustFilter[tab] = null;
+            if (tab === 'spec') { clearSpecSearch(); setSpecSort('customer'); } else { clearSearch(); setSort('newest'); }
+        }
+        function proFmtTime(ts) {
+            const d = new Date(ts), n = new Date();
+            const hm = d.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
+            return d.toDateString() === n.toDateString() ? hm : d.toLocaleDateString('th-TH', { day: '2-digit', month: '2-digit' }) + ' ' + hm;
+        }
+        function proSyncState() {
+            if (!getSheetsUrl()) return { kind: 'idle', text: 'ใช้งานในเครื่อง' };
+            if (!navigator.onLine) return { kind: 'err', text: 'ออฟไลน์' };
+            if (packingSyncState === SYNC_STATE.SYNCING || specSyncState === SYNC_STATE.SYNCING) return { kind: 'sync', text: 'กำลังซิงค์…' };
+            const ts = Math.max(parseInt(localStorage.getItem(SHEETS_LASTSYNC_KEY) || '0', 10), parseInt(localStorage.getItem(SPEC_SHEETS_LASTSYNC_KEY) || '0', 10));
+            const failTs = parseInt(localStorage.getItem(SHEETS_LASTFAIL_KEY) || '0', 10);
+            if ((failTs > 0 && failTs >= ts) || packingSyncState === SYNC_STATE.FAILED || specSyncState === SYNC_STATE.FAILED) return { kind: 'err', text: 'ซิงค์ล้มเหลว' };
+            if (hasPendingSync('packing') || hasPendingSync('spec')) return { kind: 'warn', text: 'รอซิงค์' };
+            return ts ? { kind: 'ok', text: 'ซิงค์แล้ว ' + proFmtTime(ts) } : { kind: 'idle', text: 'ยังไม่ได้ซิงค์' };
+        }
+        const PRO_SORTS = { packing: [['newest', 'ล่าสุด'], ['partno', 'Part No'], ['customer', 'Customer']], spec: [['customer', 'Customer'], ['partno', 'Part No'], ['newest', 'ล่าสุด']] };
+        function proSetSort(v) { const tab = currentMainTab === 'spec' ? 'spec' : 'packing'; proTableSort[tab].col = null; proTableSort[tab].dir = 1; if (tab === 'spec') setSpecSort(v); else setSort(v); }
+        function updateProSummary() {
+            const wrap = document.getElementById('proSummary'); if (!wrap) return;
+            const tab = currentMainTab === 'spec' ? 'spec' : 'packing';
+            // จำนวน
+            const cntEl = document.getElementById(tab === 'spec' ? 'specResultCount' : 'resultCount');
+            const sc = document.getElementById('proSumCount'); if (sc && cntEl) { const full = cntEl.textContent; sc.textContent = (window.matchMedia && window.matchMedia('(max-width:640px)').matches) ? full.split(' · ')[0] : full; } // v5.57.0: มือถือแสดงสั้น ให้ป้ายซิงค์อยู่แถวเดียวกัน
+            // สถานะซิงค์
+            const st = proSyncState(), pill = document.getElementById('proSyncPill');
+            if (pill) { pill.className = 'pro-pill pro-pill-' + st.kind; document.getElementById('proSyncText').textContent = st.text; }
+            // เรียง
+            const sel = document.getElementById('proSortSelect');
+            if (sel) {
+                const want = PRO_SORTS[tab], cur = tab === 'spec' ? currentSpecSort : currentSort;
+                if (sel.dataset.tab !== tab) { sel.innerHTML = want.map(o => `<option value="${o[0]}">${o[1]}</option>`).join(''); sel.dataset.tab = tab; }
+                sel.value = proTableSortActive(tab) ? '' : cur;
+            }
+            // ตัวกรองลูกค้า
+            const all = proCustomers(tab).sort((a, b) => (b.count - a.count) || a.label.localeCompare(b.label));
+            const total = tab === 'spec' ? (CUSTOMER_SPEC_DATA || []).length : (packingData || []).length;
+            let active = proCustFilter[tab];
+            if (active && !all.some(x => x.norm === active)) { proCustFilter[tab] = active = null; }
+            const row = document.getElementById('proChipRow'), box = document.getElementById('proChips'), cs = document.getElementById('proCustSelect');
+            if (row) row.classList.toggle('hidden', all.length < 2);
+            if (box && all.length >= 2) {
+                let top = all.slice(0, PRO_CHIP_MAX);
+                if (active && !top.some(x => x.norm === active)) top = [all.find(x => x.norm === active)].concat(top.slice(0, PRO_CHIP_MAX - 1));
+                const keep = box.scrollLeft;
+                box.innerHTML = `<button type="button" class="pro-chip${active ? '' : ' active'}" data-cust="">ทั้งหมด <small>${total}</small></button>` +
+                    top.map(c => `<button type="button" class="pro-chip${c.norm === active ? ' active' : ''}" data-cust="${escapeHtml(c.norm)}">${escapeHtml(c.label)} <small>${c.count}</small></button>`).join('');
+                box.scrollLeft = keep;
+            }
+            if (cs && all.length >= 2) {
+                const alpha = all.slice().sort((a, b) => a.label.localeCompare(b.label, undefined, { numeric: true, sensitivity: 'base' }));
+                cs.innerHTML = `<option value="">ลูกค้าทั้งหมด (${all.length})</option>` + alpha.map(c => `<option value="${escapeHtml(c.norm)}">${escapeHtml(c.label)} (${c.count})</option>`).join('');
+                cs.value = active || '';
+            }
+            proUpdateBottomNav();
+            if (typeof proRenderViewToggle === 'function') proRenderViewToggle();
+        }
+        function proUpdateBottomNav() {
+            const set = (id, on) => { const el = document.getElementById(id); if (el) el.classList.toggle('pro-bnav-active', !!on); };
+            set('bnavPacking', currentMainTab !== 'spec'); set('bnavSpec', currentMainTab === 'spec');
+            set('bnavSearch', currentMainTab === 'spec' ? specSearchOpen : searchOpen);
+        }
+        document.addEventListener('click', function (e) {
+            const b = e.target && e.target.closest ? e.target.closest('#proChips .pro-chip') : null;
+            if (b) proSetCustomer(currentMainTab === 'spec' ? 'spec' : 'packing', b.dataset.cust || '');
+        });
+        if (window.matchMedia) { const mq = window.matchMedia('(max-width:640px)'); if (mq.addEventListener) mq.addEventListener('change', updateProSummary); }
+        window.addEventListener('online', updateProSummary);
+        window.addEventListener('offline', updateProSummary);
+        function proEmptyHtml(kind, tab) {
+            const filtered = kind === 'noresult';
+            const icon = filtered ? '🔍' : (tab === 'spec' ? '📋' : '📦');
+            const title = filtered ? 'ไม่พบรายการที่ตรงกัน' : (tab === 'spec' ? 'ยังไม่มีข้อมูล Customer Spec' : 'ยังไม่มีข้อมูลสเปค');
+            const sub = filtered ? 'ลองเปลี่ยนคำค้นหา หรือล้างตัวกรอง' : (tab === 'spec' ? 'กดปุ่ม + เพื่อเพิ่มรายการแรก หรือนำเข้า CSV ในตั้งค่า' : 'กดปุ่ม + เพื่อเพิ่มรายการแรก หรือนำเข้าไฟล์สำรองในตั้งค่า');
+            const btn = filtered ? `<button type="button" class="pro-empty-btn" onclick="proResetFilters('${tab}')">ล้างตัวกรอง</button>` : `<button type="button" class="pro-empty-btn" onclick="handleHeaderAdd()">+ เพิ่มรายการแรก</button>`;
+            return `<div class="pro-empty"><div class="pro-empty-ic">${icon}</div><div class="pro-empty-t">${title}</div><div class="pro-empty-s">${sub}</div>${btn}</div>`;
+        }
+
+        // ===== v5.57.0 Pro UI ระดับ 3: มุมมองตาราง (เดสก์ท็อป ≥1024px) + เลือกแถวคู่กับแผงรายละเอียด =====
+        const PRO_VIEW_KEY = 'packing_pro_view';
+        const proMQ = window.matchMedia ? window.matchMedia('(min-width:1024px)') : { matches: false };
+        let proView = { packing: 'cards', spec: 'cards' };
+        try { const v = JSON.parse(localStorage.getItem(PRO_VIEW_KEY) || '{}'); if (v.packing === 'table') proView.packing = 'table'; if (v.spec === 'table') proView.spec = 'table'; } catch (e) {}
+        const proTableSort = { packing: { col: null, dir: 1 }, spec: { col: null, dir: 1 } };
+        const proSel = { packing: null, spec: null };
+        function proTableMode(tab) { return proView[tab] === 'table' && !!proMQ.matches; }
+        function proTableSortActive(tab) { return proTableMode(tab) && !!proTableSort[tab].col; }
+        function proRenderViewToggle() {
+            const box = document.getElementById('proViewToggle'); if (!box) return;
+            const tab = currentMainTab === 'spec' ? 'spec' : 'packing', cur = proView[tab];
+            const html = `<button type="button" data-view="cards" class="${cur === 'cards' ? 'active' : ''}" title="มุมมองการ์ด"><i class="fas fa-table-cells-large"></i> การ์ด</button><button type="button" data-view="table" class="${cur === 'table' ? 'active' : ''}" title="มุมมองตาราง"><i class="fas fa-table-list"></i> ตาราง</button>`;
+            if (box.dataset.sig !== tab + cur) { box.innerHTML = html; box.dataset.sig = tab + cur; }
+        }
+        function proSetView(tab, v) {
+            proView[tab] = v === 'table' ? 'table' : 'cards';
+            try { localStorage.setItem(PRO_VIEW_KEY, JSON.stringify(proView)); } catch (e) {}
+            if (tab === 'spec') filterCustomerSpec(); else renderTable();
+            updateProSummary();
+        }
+        document.addEventListener('click', function (e) {
+            const b = e.target && e.target.closest ? e.target.closest('#proViewToggle button') : null;
+            if (b) proSetView(currentMainTab === 'spec' ? 'spec' : 'packing', b.dataset.view);
+        });
+        if (proMQ.addEventListener) proMQ.addEventListener('change', function () { renderTable(); filterCustomerSpec(); updateProSummary(); });
+        function proMarkSelected(tab, idx) {
+            proSel[tab] = (idx === null || idx === undefined) ? null : idx;
+            const box = document.getElementById(tab === 'spec' ? 'proTableSpec' : 'proTablePacking'); if (!box) return;
+            box.querySelectorAll('tr.pro-tr-sel').forEach(r => r.classList.remove('pro-tr-sel'));
+            if (proSel[tab] !== null) { const r = box.querySelector(`tr[data-idx="${proSel[tab]}"]`); if (r) r.classList.add('pro-tr-sel'); }
+        }
+        function proDot(hex) { return `<i style="background:${hex}"></i>`; }
+        const PRO_COLS = {
+            packing: [
+                { key: 'part', label: 'Part No', get: r => r['Part No'], html: (r, q) => `<span class="pro-t-part">${highlight(r['Part No'], q)}</span>` },
+                { key: 'cust', label: 'Customer', get: r => r['Customer'], html: (r, q) => highlight(r['Customer'], q) },
+                { key: 'cp', label: 'CUST P/N', get: r => r['CustPN'], html: (r, q) => r['CustPN'] ? highlight(r['CustPN'], q) : '<span class="pro-t-muted">-</span>' },
+                { key: 'unit', label: 'Unit', num: true, get: r => Number(r['Unit Qty']) || 0, html: r => r['Unit Qty'] || 0 },
+                { key: 'pack', label: 'Pack', num: true, get: r => Number(r['QtyPack']) || 0, html: r => `<span class="pro-t-pack">${r['QtyPack'] || 0}</span>` },
+                { key: 'total', label: 'Total', num: true, get: r => Number(r['QuantityTotal']) || 0, html: r => `<span class="pro-t-total">${r['QuantityTotal'] || 0}</span>` },
+                { key: 'dc', label: 'DC', get: r => r['DCFormat'], html: r => (r['DCFormat'] && r['DCFormat'] !== '-') ? `<span class="pro-t-dc">${escapeHtml(r['DCFormat'])}</span>` : '<span class="pro-t-muted">-</span>' },
+                { key: 'flags', label: 'บาร์โค้ด / สติ๊กเกอร์', nosort: true, html: r => {
+                    const f = [];
+                    if (toBool(r.PrintAuto)) f.push(['#6366f1', 'Print Auto']);
+                    if (toBool(r.BcCust)) f.push(['#3b82f6', 'Barcode ลูกค้า']);
+                    if (toBool(r.BcEE)) f.push(['#a855f7', 'Barcode E&E']);
+                    if (toBool(r.FourW)) f.push(['#f97316', '4-W']);
+                    if (r.ColorSticker && r.ColorSticker !== '-') f.push([colorMap[r.ColorSticker] || '#94a3b8', 'สติ๊กเกอร์ ' + r.ColorSticker]);
+                    return f.length ? `<div class="pro-t-chips">${f.map(x => `<span class="pro-t-chip">${proDot(x[0])}${escapeHtml(x[1])}</span>`).join('')}</div>` : '<span class="pro-t-muted">-</span>';
+                } },
+                { key: 'note', label: 'หมายเหตุ / คำสั่งพิเศษ', nosort: true, html: (r, q) => {
+                    const n = cleanText(r['Note']), x = cleanText(r['NoteExtra']);
+                    return (n ? `<div class="pro-t-note" title="${escapeHtml(n)}"><i class="fas fa-sticky-note"></i><span>${highlight(n, q)}</span></div>` : '') +
+                           (x ? `<div class="pro-t-note pro-t-extra" title="${escapeHtml(x)}"><i class="fas fa-triangle-exclamation"></i><span>${highlight(x, q)}</span></div>` : '') || '<span class="pro-t-muted">-</span>';
+                } }
+            ],
+            spec: [
+                { key: 'part', label: 'Part No', get: r => r.pn || r.c, html: (r, q) => `<span class="pro-t-part">${highlightSpec(r.pn || r.c, q)}</span>` },
+                { key: 'cust', label: 'Customer', get: r => r.c, html: (r, q) => r.pn ? highlightSpec(r.c, q) : '<span class="pro-t-muted">-</span>' },
+                { key: 'cp', label: 'CUST P/N', get: r => r.cp, html: (r, q) => r.cp ? highlightSpec(r.cp, q) : '<span class="pro-t-muted">-</span>' },
+                { key: 'unit', label: 'Unit', num: true, get: r => Number(r.ut) || 0, html: r => r.ut || 0 },
+                { key: 'pack', label: 'Pack', num: true, get: r => Number(r.pk) || 0, html: r => `<span class="pro-t-pack">${r.pk || 0}</span>` },
+                { key: 'total', label: 'Total', num: true, get: r => Number(r.tt) || 0, html: r => `<span class="pro-t-total">${r.tt || 0}</span>` },
+                { key: 'dc', label: 'DC', get: r => r.dc, html: r => (r.dc && r.dc !== '-') ? `<span class="pro-t-dc">${escapeHtml(r.dc)}</span>` : '<span class="pro-t-muted">-</span>' },
+                { key: 'mats', label: 'วัสดุที่ต้องใส่', nosort: true, html: r => {
+                    const m = [[r.hs, 'Heat Seal'], [r.sg, 'Silica Gel'], [r.h3, 'HIC 3Dot'], [r.h6, 'HIC 6Dot'], [r.sf, 'Sulfur Free Paper'], [r.af, 'Aluminum Foil Bag'], [r.pv, 'Plastic Vacuum Bag']].filter(x => x[0]);
+                    const s = r.su ? `<span class="pro-t-chip">Surface: ${escapeHtml(r.su)}</span>` : '';
+                    return (m.length || s) ? `<div class="pro-t-chips">${m.map(x => `<span class="pro-t-chip">${escapeHtml(x[1])}</span>`).join('')}${s}</div>` : '<span class="pro-t-muted">-</span>';
+                } },
+                { key: 'flags', label: 'บาร์โค้ด / สติ๊กเกอร์', nosort: true, html: r => {
+                    const f = [];
+                    if (r.rh) f.push(['#6366f1', 'RoHS Label']);
+                    if (r.bc) f.push(['#3b82f6', 'Barcode ลูกค้า']);
+                    if (r.ee) f.push(['#a855f7', 'Barcode E&E']);
+                    if (r.fw) f.push(['#f97316', '4-W']);
+                    if (r.cs && r.cs !== '-') f.push([colorMap[r.cs] || '#94a3b8', 'สติ๊กเกอร์ ' + r.cs]);
+                    return f.length ? `<div class="pro-t-chips">${f.map(x => `<span class="pro-t-chip">${proDot(x[0])}${escapeHtml(x[1])}</span>`).join('')}</div>` : '<span class="pro-t-muted">-</span>';
+                } },
+                { key: 'req', label: 'Special Requirement', nosort: true, html: (r, q) => r.note ? `<div class="pro-t-note pro-t-extra" title="${escapeHtml(r.note)}"><i class="fas fa-triangle-exclamation"></i><span>${highlightSpec(r.note, q)}</span></div>` : '<span class="pro-t-muted">-</span>' }
+            ]
+        };
+        function proTableSortBy(tab, key) {
+            const s = proTableSort[tab];
+            if (s.col === key) { if (s.dir === 1) s.dir = -1; else { s.col = null; s.dir = 1; } } else { s.col = key; s.dir = 1; }
+            if (tab === 'spec') filterCustomerSpec(); else renderTable();
+            updateProSummary();
+        }
+        function renderProTable(tab, list, hlQuery) {
+            const box = document.getElementById(tab === 'spec' ? 'proTableSpec' : 'proTablePacking'); if (!box) return;
+            const cols = PRO_COLS[tab], s = proTableSort[tab];
+            let rows = list;
+            if (s.col) {
+                const c = cols.find(x => x.key === s.col);
+                if (c && c.get) rows = list.slice().sort((a, b) => s.dir * (c.num ? (c.get(a) - c.get(b)) : cmpText(c.get(a), c.get(b))));
+            }
+            const src = tab === 'spec' ? CUSTOMER_SPEC_DATA : packingData;
+            const head = cols.map(c => {
+                const sorted = s.col === c.key;
+                return `<th class="${c.num ? 'pro-num ' : ''}${c.nosort ? '' : 'pro-sortable '}${sorted ? 'pro-sorted' : ''}" ${c.nosort ? '' : `data-col="${c.key}"`}>${c.label}${sorted ? `<span class="pro-ind">${s.dir === 1 ? '▲' : '▼'}</span>` : ''}</th>`;
+            }).join('');
+            const body = rows.map(r => `<tr data-idx="${src.indexOf(r)}">${cols.map(c => `<td${c.num ? ' class="pro-num"' : ''}>${c.html(r, hlQuery)}</td>`).join('')}</tr>`).join('');
+            box.innerHTML = `<div class="pro-table-wrap"><table class="pro-table"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
+            if (proSel[tab] !== null) proMarkSelected(tab, proSel[tab]);
+        }
+        ['proTablePacking', 'proTableSpec'].forEach(function (id) {
+            document.addEventListener('click', function (e) {
+                const host = document.getElementById(id); if (!host || !host.contains(e.target)) return;
+                const tab = id === 'proTableSpec' ? 'spec' : 'packing';
+                const th = e.target.closest('th[data-col]');
+                if (th) { proTableSortBy(tab, th.dataset.col); return; }
+                const tr = e.target.closest('tr[data-idx]');
+                if (tr) { const i = Number(tr.dataset.idx); if (tab === 'spec') openSpecDetail(i); else openDetail(i); }
+            });
+        });
+        function proShowContainers(tab, useTable) {
+            const cards = document.getElementById(tab === 'spec' ? 'specCardContainer' : 'cardContainer');
+            const tbl = document.getElementById(tab === 'spec' ? 'proTableSpec' : 'proTablePacking');
+            if (cards) cards.classList.toggle('hidden', !!useTable);
+            if (tbl) { tbl.classList.toggle('hidden', !useTable); if (!useTable) tbl.innerHTML = ''; }
+        }
+
+        // ===== v5.57.0 Pro UI: ตัวช่วยสร้างหัวการ์ด/แถวชื่อช่อง-ค่า (ใช้ร่วมกันทั้ง Packing List และ Customer Spec) =====
+        function proIsEmpty(v) {
+            if (v === undefined || v === null) return true;
+            const s = String(v).trim();
+            return s === '' || s === '-' || (/^[0-9.]+$/.test(s) && Number(s) === 0);
+        }
+        function proStatsHtml(unit, pack, total, dc) {
+            const hasDc = dc && dc !== '-';
+            if (!((unit || 0) > 0 || (pack || 0) > 0 || (total || 0) > 0 || hasDc)) return '';
+            const stat = (cls, k, v) => `<div class="pro-stat ${cls}"><span class="pro-stat-k">${k}</span><span class="pro-stat-v">${v}</span></div>`;
+            return `<div class="pro-stats">${stat('pro-stat-unit', 'UNIT', unit || 0)}${stat('pro-stat-pack', 'PACK', pack || 0)}${stat('pro-stat-total', 'TOTAL', total || 0)}${hasDc ? stat('pro-stat-dc', 'DC', escapeHtml(dc)) : ''}</div>`;
+        }
+        function proCardHeadHtml(dotHtml, partHtml, custHtml, statsHtml, chevronHtml) {
+            return `<div class="pro-card-head"><div class="pro-card-main"><div class="pro-title">${dotHtml}<span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 dark:from-indigo-300 dark:via-violet-300 dark:to-fuchsia-300">${partHtml}</span>${custHtml ? `<span class="pro-cust">${custHtml}</span>` : ''}</div>${statsHtml}</div>${chevronHtml}</div>`;
+        }
+        let packingShowEmpty = new Set();
+        function togglePackingEmpty(idx) {
+            if (packingShowEmpty.has(idx)) packingShowEmpty.delete(idx); else packingShowEmpty.add(idx);
+            renderTable();
         }
 
         // v5.56.0: จำสถานะพับ/กางของแต่ละการ์ด Packing List ในเซสชันนี้ (ตาม actualIndex ใน packingData)
@@ -2777,11 +3276,12 @@ const FIELD_ORDER = ["Part No", "Customer", "CustPN", "Unit Qty", "QtyPack", "Qu
             const modal = document.getElementById('detailModal');
             const overlay = document.getElementById('detailOverlay');
             const content = document.getElementById('detailContent');
-            modal.classList.add('visible-modal');
+            modal.classList.add('visible-modal'); proMarkSelected('packing', index);
             setTimeout(() => { overlay.classList.add('opacity-100'); content.classList.add('modal-visible'); }, 10);
         }
 
         function closeDetailModal() {
+            proMarkSelected('packing', null); // v5.57.0
             const content = document.getElementById('detailContent');
             content.style.transition = 'transform 0.32s cubic-bezier(0.16,1,0.3,1)';
             content.style.transform  = 'translateY(100%)';
@@ -2965,13 +3465,15 @@ const FIELD_ORDER = ["Part No", "Customer", "CustPN", "Unit Qty", "QtyPack", "Qu
             if (clr) clr.classList.toggle('hidden', !q);
             searchScoreMap = new Map();
             const tokens = specQueryTokens(q);
-            if (!tokens.length) return { list: packingData, query: '' };
+            const cf = proCustFilter.packing;
+            const byCust = list0 => cf ? list0.filter(it => proNorm(it['Customer']) === cf) : list0;
+            if (!tokens.length) return { list: byCust(packingData), query: '' };
             const list = [];
             packingData.forEach(item => {
                 const sc = scorePackingItem(item, tokens);
                 if (sc !== null) { searchScoreMap.set(item, sc); list.push(item); }
             });
-            return { list, query: q };
+            return { list: byCust(list), query: q };
         }
         function filterTable() {
             clearTimeout(searchTimeout);
@@ -3498,6 +4000,7 @@ const FIELD_ORDER = ["Part No", "Customer", "CustPN", "Unit Qty", "QtyPack", "Qu
             return `<span class="px-2 py-0.5 rounded-md text-[10px] font-black ${cls}">${label}</span>`;
         }
         function renderSyncDiagnostics() {
+            if (typeof updateProSummary === 'function') updateProSummary(); // v5.57.0
             const pEl = document.getElementById('packingSyncDiag');
             if (pEl) {
                 const lastSync = parseInt(localStorage.getItem(SHEETS_LASTSYNC_KEY) || '0', 10);
@@ -3589,6 +4092,8 @@ const FIELD_ORDER = ["Part No", "Customer", "CustPN", "Unit Qty", "QtyPack", "Qu
             // ถ้าซิงค์ล้มเหลวล่าสุด "หลัง" ซิงค์สำเร็จล่าสุด แปลว่ายังไม่ได้แก้ไข ให้เตือนอยู่
             const showFail = failTs > 0 && failTs >= ts;
             if (dot) dot.classList.toggle('hidden', !showFail);
+            const dot2 = document.getElementById('syncFailDot2'); if (dot2) dot2.classList.toggle('hidden', !showFail);
+            if (typeof updateProSummary === 'function') updateProSummary();
             if (!el) return;
             if (showFail) {
                 el.innerHTML = `<span class="text-rose-500 font-bold">⚠️ ซิงค์ล้มเหลวล่าสุด: ${new Date(failTs).toLocaleString('th-TH')}</span>` +
