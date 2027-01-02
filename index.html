@@ -193,11 +193,11 @@ v5.56.0 BUGFIX BUILD
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Packing Auto Pack v5.57.0</title>
-    <meta name="description" content="Packing Auto Pack v5.57.0 — ระบบ Packing List และ Customer Spec">
+    <title>Packing Auto Pack v5.57.1</title>
+    <meta name="description" content="Packing Auto Pack v5.57.1 — ระบบ Packing List และ Customer Spec">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Packing Auto Pack">
-    <meta property="og:title" content="Packing Auto Pack v5.57.0">
+    <meta property="og:title" content="Packing Auto Pack v5.57.1">
     <meta property="og:description" content="Packing List และ Customer Spec — เปิดใช้งานผ่านลิงก์">
     <meta property="og:url" content="https://3ig3oss.github.io/Packing-Auto-Pack2026/">
     <meta property="og:image" content="https://3ig3oss.github.io/Packing-Auto-Pack2026/packing-logo.png">
@@ -212,8 +212,8 @@ v5.56.0 BUGFIX BUILD
     <link rel="manifest" href="./manifest.webmanifest">
     <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-        <link rel="stylesheet" href="./assets/fontawesome.css?v=5.57.0">
-    <link rel="stylesheet" href="./assets/sarabun.css?v=5.57.0">
+        <link rel="stylesheet" href="./assets/fontawesome.css?v=5.57.1">
+    <link rel="stylesheet" href="./assets/sarabun.css?v=5.57.1">
     <style>
                 
         :root {
@@ -1163,7 +1163,7 @@ v5.56.0 BUGFIX BUILD
 </style>
 
     <!-- v5.56.57: Tailwind คอมไพล์ไว้ล่วงหน้า (แทน cdn.tailwindcss.com) วางท้าย head เพื่อให้ลำดับ CSS เหมือนเดิม -->
-    <link rel="stylesheet" href="./assets/tailwind.css?v=5.57.0">
+    <link rel="stylesheet" href="./assets/tailwind.css?v=5.57.1">
     <style id="pro-ui-css">
 /* ===== v5.57.0 Pro UI — ชั้นสไตล์ใหม่ (ใช้ตัวแปรสีของธีมเดิม ทำงานได้ทั้ง 4 ธีม) ===== */
 :root{
@@ -1399,11 +1399,12 @@ body{min-height:100vh}
 @media (min-width:768px){#backupBanner{top:66px;left:50%;right:auto;width:min(560px,92vw);margin-left:calc(min(560px,92vw) / -2)}}
 
 /* เมนูล่าง: พื้นทึบขึ้น เนื้อหาด้านหลังไม่ทะลุตัวหนังสือ */
-:root{--pro-nav-bg:rgba(255,255,255,.96)}
-[data-theme="dark"]{--pro-nav-bg:rgba(15,23,42,.96)}
-[data-theme="reading"]{--pro-nav-bg:rgba(250,244,228,.97)}
-[data-theme="cyberpunk"]{--pro-nav-bg:rgba(14,6,32,.97)}
-#bottomNav{background:var(--pro-nav-bg) !important}
+:root{--pro-nav-bg:#ffffff}
+[data-theme="dark"]{--pro-nav-bg:#0f172a}
+[data-theme="reading"]{--pro-nav-bg:#faf4e4}
+[data-theme="cyberpunk"]{--pro-nav-bg:#0e0620}
+/* v5.57.0: พื้นเมนูล่างทึบ — เดิมโปร่ง 92-96% และในโหมดประหยัดพลังกฎ .lite-mode #bottomNav ชนะ ทำให้เห็นข้อความด้านหลังซ้อนทะลุ */
+#bottomNav, html.lite-mode #bottomNav{background:var(--pro-nav-bg) !important}
 
 /* สีตัวอักษรเน้น (เข้มกว่าสีเน้นพื้นผิว เพื่อให้อ่านได้บนแถวที่เลือก) */
 :root{--pro-accent-text:#4338ca}
@@ -1420,6 +1421,20 @@ body[data-theme="dark"] .main-tab-btn:not(.main-tab-active){background-color:#1e
 body[data-theme="reading"] .main-tab-btn:not(.main-tab-active){background-color:var(--pro-surface)}
 body[data-theme="dark"] #searchToggleBtn.search-toggle-active{background-color:rgba(49,46,129,.5) !important;color:#a5b4fc !important}
 body[data-theme="dark"] .spec-chip-on{background-color:rgba(133,77,14,.3);color:#fde047;border:1px solid rgba(253,224,71,.3)}
+
+/* v5.57.1 — ปรับจากภาพมือถือจริง (จอกว้างราว 355px) */
+/* 1) แถบเมนูล่างทึบแน่นอน: เพิ่มชั้นพื้นหลังทึบใต้ตัวอักษร + ปิดเบลอ (กันการ์ดจอมือถือบางรุ่นแสดงผลโปร่งจนเห็นเนื้อหาทะลุ) */
+#bottomNav{isolation:isolate;opacity:1 !important;background-image:none !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+#bottomNav::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--pro-nav-bg);z-index:-1;pointer-events:none}
+/* 2) ชิปลูกค้า: จางที่ขอบขวาให้รู้ว่าเลื่อนได้ แทนการตัดเป็นเส้นแข็ง */
+.pro-chips{padding-right:22px;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 22px),transparent)}
+/* 3) จอแคบ: รายละเอียดการ์ดเป็น 2 คอลัมน์ (ชื่อช่องอยู่เหนือค่า) แทนแถวยาวคอลัมน์เดียว */
+@media (max-width:430px){
+  .pro-kv-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .pro-kv{flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;padding:8px 11px;min-height:0}
+  .pro-kv-k{flex:0 1 auto;overflow-wrap:anywhere}
+  .pro-kv-v{text-align:left}
+}
 </style>
 </head>
 <body class="pb-16">
@@ -1939,7 +1954,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         let formDirty = false;
 
         // ─── App Version (แก้ที่นี่จุดเดียวเมื่ออัพเดท) ───────────────────────
-        const APP_VERSION = 'v5.57.0';
+        const APP_VERSION = 'v5.57.1';
 
         // v5.56.4: โหมดประหยัดพลัง — ผู้ใช้สลับเองได้ใน Settings, และเดาให้อัตโนมัติตอนเปิดแอปครั้งแรก
         // จากสัญญาณสเปกเครื่องเท่าที่เบราว์เซอร์ยอมบอก (ไม่รองรับทุกเครื่อง/ทุกเบราว์เซอร์ โดยเฉพาะ iOS Safari
@@ -3021,6 +3036,15 @@ const FIELD_ORDER = ["Part No", "Customer", "CustPN", "Unit Qty", "QtyPack", "Qu
         }
         const PRO_SORTS = { packing: [['newest', 'ล่าสุด'], ['partno', 'Part No'], ['customer', 'Customer']], spec: [['customer', 'Customer'], ['partno', 'Part No'], ['newest', 'ล่าสุด']] };
         function proSetSort(v) { const tab = currentMainTab === 'spec' ? 'spec' : 'packing'; proTableSort[tab].col = null; proTableSort[tab].dir = 1; if (tab === 'spec') setSpecSort(v); else setSort(v); }
+        // v5.57.1: ช่องค้นหาบนจอแคบใช้ข้อความสั้น (เดิมยาวจนถูกตัดกลางคำ)
+        function proFitPlaceholders() {
+            const narrow = !!(window.matchMedia && window.matchMedia('(max-width:560px)').matches);
+            [['searchInput', 'ค้นหา Part No, Customer, Note…'], ['specSearchInput', 'ค้นหา Part No, Customer, Spec…']].forEach(function (x) {
+                const el = document.getElementById(x[0]); if (!el) return;
+                if (!el.dataset.phLong) el.dataset.phLong = el.getAttribute('placeholder') || '';
+                el.setAttribute('placeholder', narrow ? x[1] : el.dataset.phLong);
+            });
+        }
         function updateProSummary() {
             const wrap = document.getElementById('proSummary'); if (!wrap) return;
             const tab = currentMainTab === 'spec' ? 'spec' : 'packing';
@@ -3071,6 +3095,7 @@ const FIELD_ORDER = ["Part No", "Customer", "CustPN", "Unit Qty", "QtyPack", "Qu
         });
         if (window.matchMedia) { const mq = window.matchMedia('(max-width:640px)'); if (mq.addEventListener) mq.addEventListener('change', updateProSummary); }
         window.addEventListener('online', updateProSummary);
+        proFitPlaceholders(); if (window.matchMedia) { const mq2 = window.matchMedia('(max-width:560px)'); if (mq2.addEventListener) mq2.addEventListener('change', proFitPlaceholders); }
         window.addEventListener('offline', updateProSummary);
         function proEmptyHtml(kind, tab) {
             const filtered = kind === 'noresult';
@@ -3716,7 +3741,7 @@ const FIELD_ORDER = ["Part No", "Customer", "CustPN", "Unit Qty", "QtyPack", "Qu
         const SHEETS_URL_KEY = 'packing_sheets_url';
         // v5.56.0: ฝัง Web App URL ไว้ในโค้ดแอปโดยตรง ไม่ต้องให้ผู้ใช้ทั่วไปกรอก/เห็นลิงค์เลย
         // *** แก้ค่าด้านล่างนี้เป็น Web App URL จริงของคุณ (ที่ลงท้ายด้วย /exec) ก่อนแจกไฟล์นี้ให้คนอื่นใช้งาน ***
-        const DEFAULT_SHEETS_URL = 'https://script.google.com/macros/s/AKfycbzUz6yBmxpoKJcjYl5HwWA1OioLyADfzxVB7UEivS57Danwq-BpB8FvTCbLxjBVSvjp/exec';
+        const DEFAULT_SHEETS_URL = 'https://script.google.com/macros/s/AKfycbx8yaMFZ-FXF6IStu5fxzwfy1Gi4jRDSIZO4yT4Xl9wgAuJOImZDf4DTiawI2vA2gQ78A/exec';
         // คืนค่า URL ที่ใช้งานจริง: ใช้ค่าที่เคยบันทึกไว้ในเครื่อง (เผื่อเคยตั้งค่าด้วยตัวเองแบบเก่า) ถ้าไม่มีค่อย fallback ไปใช้ค่าที่ฝังไว้ในโค้ด
         function getSheetsUrl() {
             // v5.56.2: ไม่ใช้ URL ที่เคยเก็บไว้ในเครื่องอีก (ไม่มีช่องใน Settings ให้ล้าง) — ล้างค่าเก่าทิ้ง แล้วใช้ค่าในโค้ดเสมอ
